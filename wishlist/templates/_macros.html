@@ -59,3 +59,13 @@
   </div>
 </fieldset>
 {%- endmacro %}
+
+{% macro visibility_picker(value) -%}
+<fieldset class="visibility-picker">
+  <legend>{{ _("Who can see this list") }}</legend>
+  <label><input type="radio" name="visibility" value="private" {% if value != "public" %}checked{% endif %}>
+    {{ _("Private — only people you send the share link to") }}</label>
+  <label><input type="radio" name="visibility" value="public" {% if value == "public" %}checked{% endif %}>
+    {{ _("Public — shown on the main page for everyone") }}</label>
+</fieldset>
+{%- endmacro %}

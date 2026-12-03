@@ -246,6 +246,10 @@ def item_delete(item_id):
     return redirect(url_for("member.home"))
 
 
+def _posted_public() -> bool:
+    return request.form.get("visibility") == "public"
+
+
 @bp.post("/lists")
 @member_required
 def list_create():
@@ -256,6 +260,7 @@ def list_create():
             s, user, name=request.form.get("name", ""),
             description=request.form.get("description"),
             theme=request.form.get("theme"),
+            is_public=_posted_public(),
         )
     except ValidationError as e:
         return _render_home(user, e, request.form)
@@ -277,6 +282,7 @@ def _render_list(user, wl, error=None, form=None, status=200):
     return (
         render_template(
             "list_owner.html", wl=wl, items=live, available=available, share_url=sharing.wishlist_share_link(wl),
+            public_url=sharing.public_link(wl) if wl.is_public else None,
             share_logs=sorted(wl.share_logs, key=lambda l: (l.sent_at, l.id), reverse=True),
             can_email=get_mailer() is not None, can_sms=get_sms() is not None,
             error=error, form=form or {}, theme=wl.theme,
@@ -303,6 +309,7 @@ def list_edit(wl_id):
             s, wl, name=request.form.get("name", ""),
             description=request.form.get("description"),
             theme=request.form.get("theme", wl.theme),
+            is_public=_posted_public(),
         )
     except ValidationError as e:
         s.rollback()

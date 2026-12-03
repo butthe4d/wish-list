@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 03:17-0500\n"
+"POT-Creation-Date: 2026-12-03 03:20-0500\n"
 "PO-Revision-Date: 2026-10-24 18:30-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -199,6 +199,18 @@ msgstr ""
 msgid "Color theme"
 msgstr ""
 
+#: wishlist/templates/_macros.html:65
+msgid "Who can see this list"
+msgstr ""
+
+#: wishlist/templates/_macros.html:67
+msgid "Private — only people you send the share link to"
+msgstr ""
+
+#: wishlist/templates/_macros.html:69
+msgid "Public — shown on the main page for everyone"
+msgstr ""
+
 #: wishlist/templates/base.html:9 wishlist/templates/base.html:30
 msgid "Wishlist"
 msgstr ""
@@ -258,6 +270,14 @@ msgstr ""
 msgid "My lists"
 msgstr ""
 
+#: wishlist/templates/home.html:16
+msgid "Public"
+msgstr ""
+
+#: wishlist/templates/home.html:16
+msgid "Private"
+msgstr ""
+
 #: wishlist/templates/home.html:22
 msgid "You have no lists yet."
 msgstr ""
@@ -266,28 +286,28 @@ msgstr ""
 msgid "New list"
 msgstr ""
 
-#: wishlist/templates/home.html:29 wishlist/templates/list_owner.html:96
+#: wishlist/templates/home.html:29 wishlist/templates/list_owner.html:103
 msgid "List name"
 msgstr ""
 
 #: wishlist/templates/home.html:33 wishlist/templates/item_form.html:82
-#: wishlist/templates/item_form.html:86 wishlist/templates/list_owner.html:100
+#: wishlist/templates/item_form.html:86 wishlist/templates/list_owner.html:107
 msgid "Description"
 msgstr ""
 
-#: wishlist/templates/home.html:39
+#: wishlist/templates/home.html:40
 msgid "Create list"
 msgstr ""
 
-#: wishlist/templates/home.html:46
+#: wishlist/templates/home.html:47
 msgid "My items"
 msgstr ""
 
-#: wishlist/templates/home.html:47
+#: wishlist/templates/home.html:48
 msgid "Add gift"
 msgstr ""
 
-#: wishlist/templates/home.html:58
+#: wishlist/templates/home.html:59
 msgid "You have no items yet."
 msgstr ""
 
@@ -301,7 +321,7 @@ msgstr ""
 
 #: wishlist/templates/admin/member_form.html:28
 #: wishlist/templates/item_form.html:16 wishlist/templates/item_form.html:99
-#: wishlist/templates/list_owner.html:108
+#: wishlist/templates/list_owner.html:116
 msgid "Save"
 msgstr ""
 
@@ -416,64 +436,68 @@ msgid "Share link"
 msgstr ""
 
 #: wishlist/templates/admin/link_once.html:17
-#: wishlist/templates/list_owner.html:53
+#: wishlist/templates/list_owner.html:53 wishlist/templates/list_owner.html:59
 msgid "Copied!"
 msgstr ""
 
 #: wishlist/templates/admin/link_once.html:17
-#: wishlist/templates/list_owner.html:53
+#: wishlist/templates/list_owner.html:53 wishlist/templates/list_owner.html:59
 msgid "Copy link"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:57
+#: wishlist/templates/list_owner.html:55
+msgid "Public link"
+msgstr ""
+
+#: wishlist/templates/list_owner.html:64
 msgid "Send by email"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:58
+#: wishlist/templates/list_owner.html:65
 msgid "Email addresses, separated by commas"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:60
+#: wishlist/templates/list_owner.html:67
 msgid "Send email"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:66
+#: wishlist/templates/list_owner.html:73
 msgid "Send by text message"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:69
+#: wishlist/templates/list_owner.html:76
 msgid "Send text message"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:74
+#: wishlist/templates/list_owner.html:81
 msgid "Create new share link (old one stops working)"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:77
+#: wishlist/templates/list_owner.html:84
 msgid "Shared so far"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:80
+#: wishlist/templates/list_owner.html:87
 msgid "Channel"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:80
+#: wishlist/templates/list_owner.html:87
 msgid "Recipient"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:80
+#: wishlist/templates/list_owner.html:87
 msgid "Sent"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:92
+#: wishlist/templates/list_owner.html:99
 msgid "Edit list"
 msgstr ""
 
-#: wishlist/templates/list_owner.html:107
+#: wishlist/templates/list_owner.html:114
 msgid "People you share the list with see it in this theme."
 msgstr ""
 
-#: wishlist/templates/list_owner.html:112
+#: wishlist/templates/list_owner.html:120
 msgid "Delete list"
 msgstr ""
 
@@ -708,25 +732,25 @@ msgstr ""
 msgid "Paste a direct link to a picture."
 msgstr ""
 
-#: wishlist/views/member.py:357 wishlist/views/member.py:382
+#: wishlist/views/member.py:364 wishlist/views/member.py:389
 msgid "Daily sending limit reached, try again tomorrow."
 msgstr ""
 
-#: wishlist/views/member.py:361 wishlist/views/member.py:386
+#: wishlist/views/member.py:368 wishlist/views/member.py:393
 #, python-format
 msgid "Sent to %(recipients)s."
 msgstr ""
 
-#: wishlist/views/member.py:363
+#: wishlist/views/member.py:370
 #, python-format
 msgid "Couldn't send to %(recipients)s."
 msgstr ""
 
-#: wishlist/views/member.py:384
+#: wishlist/views/member.py:391
 msgid "Couldn't send the text message."
 msgstr ""
 
-#: wishlist/views/member.py:396
+#: wishlist/views/member.py:403
 msgid "New share link created. The old link no longer works."
 msgstr ""
 

@@ -51,6 +51,13 @@
   </label>
   <button type="button" class="secondary" data-copy-target="share-url"
           data-copied-label="{{ _('Copied!') }}">{{ _("Copy link") }}</button>
+  {% if public_url %}
+  <label>{{ _("Public link") }}
+    <input type="text" id="public-url" value="{{ public_url }}" readonly onfocus="this.select()">
+  </label>
+  <button type="button" class="secondary" data-copy-target="public-url"
+          data-copied-label="{{ _('Copied!') }}">{{ _("Copy link") }}</button>
+  {% endif %}
   {% if can_email %}
   <form method="post" novalidate action="{{ url_for('member.share_email', wl_id=wl.id) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -105,6 +112,7 @@
     {{ m.theme_picker(posted_theme if posted_theme in THEMES else wl.theme,
                       error_id="list-error" if error and error.field == 'theme' else None) }}
     <p class="field-hint">{{ _("People you share the list with see it in this theme.") }}</p>
+    {{ m.visibility_picker(form.get('visibility') if form else ('public' if wl.is_public else 'private')) }}
     <button type="submit">{{ _("Save") }}</button>
   </form>
   <form method="post" novalidate action="{{ url_for('member.list_delete', wl_id=wl.id) }}">

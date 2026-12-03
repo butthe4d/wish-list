@@ -193,3 +193,52 @@ def test_create_list_invalid_theme_creates_nothing(client, db):
     assert db.query(Wishlist).count() == 0
     form = r.text.split('action="/lists"', 1)[1].split("</form>", 1)[0]
     assert 'name="theme" value="classic" checked' in form
+
+
+def test_new_list_form_defaults_to_private(client, db):
+    _login(client, db)
+    html = client.get("/").text
+    assert 'name="visibility"' in html
+    assert 'value="private" checked' in html
+    assert 'value="public" checked' not in html
+    client.post("/lists", data={"name": "L"})
+    assert db.query(Wishlist).one().is_public is False
+    client.post("/lists", data={"name": "M", "visibility": "public"})
+    db.expire_all()
+    assert db.query(Wishlist).filter_by(name="M").one().is_public is True
+
+
+def test_edit_switches_visibility(client, db, app):
+    u = _login(client, db)
+    wl = _list(db, u)
+    client.post(f"/lists/{wl.id}/edit", data={"name": "Birthday", "visibility": "public"})
+    db.expire_all()
+    assert db.get(Wishlist, wl.id).is_public is True
+    assert f"https://wish.example/p/{wl.id}" in client.get(f"/lists/{wl.id}").text
+    client.post(f"/lists/{wl.id}/edit", data={"name": "Birthday", "visibility": "private"})
+    db.expire_all()
+    assert db.get(Wishlist, wl.id).is_public is False
+    assert app.test_client().get(f"/p/{wl.id}").status_code == 404
+    assert f"/p/{wl.id}" not in client.get(f"/lists/{wl.id}").text
+
+
+def test_missing_or_bad_visibility_means_private(client, db):
+    u = _login(client, db)
+    wl = create_wishlist(db, u, name="Pub", description=None, is_public=True)
+    client.post(f"/lists/{wl.id}/edit", data={"name": "Pub"})
+    db.expire_all()
+    assert db.get(Wishlist, wl.id).is_public is False
+    client.post(f"/lists/{wl.id}/edit", data={"name": "Pub", "visibility": "public"})
+    client.post(f"/lists/{wl.id}/edit", data={"name": "Pub", "visibility": "yes"})
+    db.expire_all()
+    assert db.get(Wishlist, wl.id).is_public is False
+
+
+def test_validation_error_keeps_chosen_visibility(client, db):
+    u = _login(client, db)
+    wl = _list(db, u)
+    r = client.post(f"/lists/{wl.id}/edit", data={"name": " ", "visibility": "public"})
+    assert "Name is required." in r.text
+    assert 'value="public" checked' in r.text
+    db.expire_all()
+    assert db.get(Wishlist, wl.id).is_public is False
