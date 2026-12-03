@@ -16,6 +16,7 @@ It runs as one small Docker container with an SQLite database, works well on pho
 - **Gift lists with pictures.** Paste a shop link and tap *Find pictures*: the app offers up to three product pictures from the page and fills in the name and description. You can also paste a picture link yourself, or skip the picture.
 - **Share by link, email or SMS.** Anyone with a list's share link can open it on their phone, no account needed.
 - **Reservations that keep the surprise.** Guests tap a gift and say who's buying it. Other guests see it as reserved; the list owner never does.
+- **Public lists, if you want them.** Each list has a Private/Public switch (private by default). The main page lists people (first names) with public lists, and anyone can open those lists without a link.
 - **A colour theme per list:** Classic, Christmas or Birthday.
 - **An admin page** to add members, resend lost links and, only when you ask, see who reserved what.
 - **English and Polish**, easy to add more.
@@ -60,11 +61,11 @@ make run       # prints "Admin link: …" on the first run, then serves on port 
 
 1. **The admin adds people.** Open your admin link, go to *Admin*, tap *Add member* and enter a name and email for each household member. Each one gets a personal link, emailed if email is set up, otherwise shown on screen once for you to pass on. That link is their login, so they should keep it private.
 2. **Members make lists and add gifts.** On their home page a member taps *New list*, enters a name (for example "Christmas 2026"), picks a theme and taps *Create list*. Then *Add gift*: paste the shop link and tap *Find pictures* — the app suggests pictures and fills in the name and description, asking before it changes anything already typed — tick the list(s) the gift belongs on, and save.
-3. **Members share a list.** The list page has a share link to copy, plus *Send by email* and *Send by text message* when those are set up. Sharing works with anyone, member or not.
+3. **Members share a list.** The list page has a share link to copy, plus *Send by email* and *Send by text message* when those are set up. Sharing works with anyone, member or not. Each list also has a *Private/Public* switch, private by default (lists that existed before the upgrade become private). A public list appears on the main page at `/` (people by first name, with their public list names; members logged in see `/all`) and has a public address `/p/<id>`. Making a list private closes `/p/` at once; share links keep working.
 4. **Guests reserve gifts.** The share link opens a grid of gifts. Tapping one shows the details, a *Who's buying this?* field and an *I'll get it* button. Once reserved, everyone else sees the gift as reserved. The list owner sees nothing, not even on their own page.
 5. **The admin keeps an eye on things.** If an owner deletes a gift someone already reserved, the admin page marks that member with *Needs attention*. Clicking *Show reservations* on that member's page reveals the details, for that member and that page view only. If someone loses their link, *Change key and send new link* gives them a new one.
 
-Opening your own list's share link while logged out (or in another browser) shows you what guests see, including reservations, so don't do that if you want to stay surprised.
+Opening your own list's share link while logged out (or in another browser) shows you what guests see, including reservations, so don't do that if you want to stay surprised. The same goes for opening your own public list while logged out.
 
 ## Install for real
 
@@ -270,6 +271,7 @@ The app trusts one level of `X-Forwarded-For/Proto/Host` headers from the proxy.
 - **Personal links are passwords.** Anyone holding a member's link is that member. There is no self-service recovery: if someone loses their link, an admin uses "Change key and send new link" on the member.
 - **List owners never see reservations on their own items**, in member views and in share views. Note that someone who opens their own share link while logged out, or in another browser, is a visitor like any other and sees the reservation state of that list.
 - **Admins** see no reservations in the admin pages until they click "Show reservations" on one member's page; the reveal covers only that member and lasts for that one page load. When a reserved item is deleted, the admin home page shows a neutral "Needs attention" marker next to the member and admins get a neutral email (member name and link only). An admin's own items never trigger the marker or the email.
+- **The main page `/` is public.** It lists members' first names and the names of their public lists to anyone who can reach the app; nothing else (no emails, surnames or reservations). Lists are private unless the owner switches them to public. Pages send `X-Robots-Tag: noindex, nofollow`.
 - Keys are stored only as SHA-256 hashes, and the gunicorn access log replaces keys in `/u/<key>` and `/s/<key>` with `***`.
 - **Sharing caps:** each member can send at most 20 SMS and 50 emails per 24 hours.
 

@@ -213,3 +213,4 @@ def test_bad_list_param(client, db):
         r = client.post("/items/new", data={"name": "Lamp", "return_list": bad})
         assert r.status_code == 302 and r.headers["Location"].endswith("/")
         assert not r.headers["Location"].endswith("/lists/" + str(bad))
+    assert db.query(Item).filter_by(name="Lamp").count() == 2

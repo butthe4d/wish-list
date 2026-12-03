@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from flask import abort
 from flask_babel import gettext as _
 from sqlalchemy import select
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from .config import get_base_url
 from .errors import ValidationError
@@ -238,7 +238,7 @@ def live_item_count(wl: Wishlist) -> int:
 def public_directory(s: Session) -> list[tuple[User, list[Wishlist]]]:
     """Owners with at least one public list, by name; each owner's public lists by name."""
     rows = s.scalars(
-        select(Wishlist).where(Wishlist.is_public.is_(True)).options(joinedload(Wishlist.owner))
+        select(Wishlist).where(Wishlist.is_public.is_(True)).options(joinedload(Wishlist.owner), selectinload(Wishlist.items))
     ).all()
     groups: dict[int, tuple[User, list[Wishlist]]] = {}
     for wl in rows:

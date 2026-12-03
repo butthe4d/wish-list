@@ -9,8 +9,10 @@
 {% endblock %}
 {% block content %}
 <section>
-  <h2>{{ _("Items") }}</h2>
-  <a href="{{ url_for('member.item_new', list=wl.id) }}" role="button">{{ m.icon("plus") }} {{ _("Add new item") }}</a>
+  <div class="section-head">
+    <h2>{{ _("Items") }}</h2>
+    <a href="{{ url_for('member.item_new', list=wl.id) }}" role="button">{{ m.icon("plus") }} {{ _("Add new item") }}</a>
+  </div>
   {% if items %}
   <ul class="tiles">
     {% for item in items %}
@@ -57,7 +59,7 @@
     <input type="text" id="public-url" value="{{ public_url }}" readonly onfocus="this.select()">
   </label>
   <button type="button" class="secondary" data-copy-target="public-url"
-          data-copied-label="{{ _('Copied!') }}">{{ _("Copy link") }}</button>
+          data-copied-label="{{ _('Copied!') }}">{{ _("Copy public link") }}</button>
   {% endif %}
   {% if can_email %}
   <form method="post" novalidate action="{{ url_for('member.share_email', wl_id=wl.id) }}">
