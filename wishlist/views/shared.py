@@ -47,12 +47,13 @@ def _live_items(wl: Wishlist) -> list[Item]:
     return [i for i in wl.items if i.deleted_at is None]
 
 
-def _guest_page(template, wl, status=200, **context):
-    """Render a guest page in the list's theme: never cached, guest cookie issued."""
+def _guest_page(template, wl, ep, status=200, **context):
+    """Render a guest page in the list's theme: never cached, guest cookie issued.
+    `ep` is the blueprint ("shared" or "public") the page's links and forms use."""
     token = request.cookies.get(GUEST_COOKIE)
     response = make_response(
         render_template(
-            template, wl=wl, theme=wl.theme, owner_first_name=wl.owner.name.split()[0],
+            template, wl=wl, ep=ep, theme=wl.theme, owner_first_name=wl.owner.name.split()[0],
             **context,
         ),
         status,
@@ -63,20 +64,52 @@ def _guest_page(template, wl, status=200, **context):
     return response
 
 
-def _render_grid(wl):
+def _render_grid(wl, ep):
     token = request.cookies.get(GUEST_COOKIE)
     rows = [(i, reservations.state_for_guest(i, token)) for i in _live_items(wl)]
-    return _guest_page("shared_list.html", wl, rows=rows)
+    return _guest_page("shared_list.html", wl, ep, rows=rows)
 
 
-def _render_item(wl, item, error=None, notice=None, form=None, status=200):
+def _render_item(wl, item, ep, error=None, notice=None, form=None, status=200):
     token = request.cookies.get(GUEST_COOKIE)
     items = _live_items(wl)
     return _guest_page(
-        "shared_item.html", wl, status, item=item, index=items.index(item) if item in items else 0,
+        "shared_item.html", wl, ep, status, item=item,
+        index=items.index(item) if item in items else 0,
         state=reservations.state_for_guest(item, token),
         error=error, notice=notice, form=form or {},
     )
+
+
+def handle_reserve(wl, item, ep):
+    """Reserve `item` for the guest cookie's holder; the caller has checked access."""
+    grid = url_for(f"{ep}.view", wl_id=wl.id)
+    token = request.cookies.get(GUEST_COOKIE)
+    if token is None:  # cookie was cleared; the page re-issues it
+        return redirect(grid)
+    s = get_session()
+    try:
+        reservations.reserve(
+            s, item, wl, reserver_name=request.form.get("name", ""), guest_token=token
+        )
+    except ValidationError as e:
+        return _render_item(wl, item, ep, error=e, form=request.form, status=400)
+    except reservations.AlreadyReserved:
+        s.expire_all()
+        if reservations.state_for_guest(item, token) == "mine":  # a double submit
+            return redirect(grid)
+        return _render_item(
+            wl, item, ep, notice=_("Sorry, someone just reserved that item."), status=409
+        )
+    return redirect(grid)
+
+
+def handle_cancel(wl, item, ep):
+    """Cancel the guest cookie holder's reservation of `item`; the caller has checked access."""
+    token = request.cookies.get(GUEST_COOKIE)
+    if token:
+        reservations.cancel_by_guest(get_session(), item, token)
+    return redirect(url_for(f"{ep}.view", wl_id=wl.id))
 
 
 @bp.get("/s/<key>")
@@ -102,7 +135,7 @@ def view(wl_id):
     wl = _shared_list(wl_id)
     if _is_owner(wl):
         return redirect(url_for("member.list_view", wl_id=wl.id))
-    return _render_grid(wl)
+    return _render_grid(wl, "shared")
 
 
 @bp.get("/shared/<int:wl_id>/items/<int:item_id>")
@@ -110,7 +143,7 @@ def item(wl_id, item_id):
     wl = _shared_list(wl_id)
     if _is_owner(wl):
         return redirect(url_for("member.list_view", wl_id=wl.id))
-    return _render_item(wl, _shared_item(wl, item_id))
+    return _render_item(wl, _shared_item(wl, item_id), "shared")
 
 
 @bp.post("/shared/<int:wl_id>/items/<int:item_id>/reserve")
@@ -118,25 +151,7 @@ def reserve(wl_id, item_id):
     wl = _shared_list(wl_id)
     if _is_owner(wl):
         return redirect(url_for("member.list_view", wl_id=wl.id))
-    item = _shared_item(wl, item_id)
-    token = request.cookies.get(GUEST_COOKIE)
-    if token is None:  # cookie was cleared; the page re-issues it
-        return redirect(url_for("shared.view", wl_id=wl.id))
-    s = get_session()
-    try:
-        reservations.reserve(
-            s, item, wl, reserver_name=request.form.get("name", ""), guest_token=token
-        )
-    except ValidationError as e:
-        return _render_item(wl, item, error=e, form=request.form, status=400)
-    except reservations.AlreadyReserved:
-        s.expire_all()
-        if reservations.state_for_guest(item, token) == "mine":  # a double submit
-            return redirect(url_for("shared.view", wl_id=wl.id))
-        return _render_item(
-            wl, item, notice=_("Sorry, someone just reserved that item."), status=409
-        )
-    return redirect(url_for("shared.view", wl_id=wl.id))
+    return handle_reserve(wl, _shared_item(wl, item_id), "shared")
 
 
 @bp.post("/shared/<int:wl_id>/items/<int:item_id>/cancel")
@@ -144,8 +159,4 @@ def cancel(wl_id, item_id):
     wl = _shared_list(wl_id)
     if _is_owner(wl):
         return redirect(url_for("member.list_view", wl_id=wl.id))
-    item = _shared_item(wl, item_id)
-    token = request.cookies.get(GUEST_COOKIE)
-    if token:
-        reservations.cancel_by_guest(get_session(), item, token)
-    return redirect(url_for("shared.view", wl_id=wl.id))
+    return handle_cancel(wl, _shared_item(wl, item_id), "shared")

@@ -206,9 +206,13 @@ def _render_home(user, error=None, form=None, status=200):
 
 
 @bp.get("/")
-@member_required
 def home():
-    return _render_home(current_user())
+    user = current_user()
+    if user is None:
+        from .public import render_directory
+
+        return render_directory()
+    return _render_home(user)
 
 
 @bp.route("/items/new", methods=["GET", "POST"])

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-06 22:03-0500\n"
+"POT-Creation-Date: 2026-12-03 03:13-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: wishlist/__init__.py:48
+#: wishlist/__init__.py:53
 msgid "This page expired, please try again."
 msgstr ""
 
-#: wishlist/__init__.py:71 wishlist/templates/error.html:5
+#: wishlist/__init__.py:76 wishlist/templates/error.html:5
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -136,21 +136,21 @@ msgstr ""
 msgid "Please enter your name."
 msgstr ""
 
-#: wishlist/sharing.py:45
+#: wishlist/sharing.py:50
 msgid "Enter at least one email address."
 msgstr ""
 
-#: wishlist/sharing.py:47
+#: wishlist/sharing.py:52
 #, python-format
 msgid "Enter at most %(n)d email addresses."
 msgstr ""
 
-#: wishlist/sharing.py:51
+#: wishlist/sharing.py:56
 #, python-format
 msgid "This is not a valid email address: %(address)s"
 msgstr ""
 
-#: wishlist/sharing.py:60
+#: wishlist/sharing.py:65
 msgid "Use international format, e.g. +48600100200."
 msgstr ""
 
@@ -198,15 +198,38 @@ msgstr ""
 msgid "Color theme"
 msgstr ""
 
-#: wishlist/templates/base.html:8 wishlist/templates/base.html:33
+#: wishlist/templates/base.html:9 wishlist/templates/base.html:30
 msgid "Wishlist"
+msgstr ""
+
+#: wishlist/templates/base.html:35 wishlist/templates/shared_list.html:5
+msgid "All wishlists"
 msgstr ""
 
 #: wishlist/templates/admin/index.html:2 wishlist/templates/admin/index.html:4
 #: wishlist/templates/admin/index.html:13
 #: wishlist/templates/admin/index.html:25
-#: wishlist/templates/admin/member_form.html:26 wishlist/templates/base.html:38
+#: wishlist/templates/admin/member_form.html:26 wishlist/templates/base.html:36
 msgid "Admin"
+msgstr ""
+
+#: wishlist/templates/directory.html:2 wishlist/templates/directory.html:5
+msgid "Wishlists"
+msgstr ""
+
+#: wishlist/templates/directory.html:6
+msgid "Pick a person to see what they're wishing for."
+msgstr ""
+
+#: wishlist/templates/directory.html:17 wishlist/templates/home.html:16
+#, python-format
+msgid "%(num)d item"
+msgid_plural "%(num)d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: wishlist/templates/directory.html:24
+msgid "No public wishlists yet."
 msgstr ""
 
 #: wishlist/templates/error.html:2 wishlist/templates/error.html:4
@@ -229,13 +252,6 @@ msgstr ""
 #: wishlist/templates/home.html:10 wishlist/templates/list_owner.html:5
 msgid "My lists"
 msgstr ""
-
-#: wishlist/templates/home.html:16
-#, python-format
-msgid "%(num)d item"
-msgid_plural "%(num)d items"
-msgstr[0] ""
-msgstr[1] ""
 
 #: wishlist/templates/home.html:22
 msgid "You have no lists yet."
@@ -374,7 +390,7 @@ msgid "Remove from list"
 msgstr ""
 
 #: wishlist/templates/admin/member_lists.html:55
-#: wishlist/templates/list_owner.html:28 wishlist/templates/shared_list.html:20
+#: wishlist/templates/list_owner.html:28 wishlist/templates/shared_list.html:21
 msgid "This list has no items yet."
 msgstr ""
 
@@ -491,7 +507,7 @@ msgstr ""
 msgid "Cancel reservation"
 msgstr ""
 
-#: wishlist/templates/shared_list.html:6
+#: wishlist/templates/shared_list.html:7
 #, python-format
 msgid ""
 "Gifts %(name)s is wishing for. Tap a gift to see more — %(name)s won't "
@@ -687,29 +703,29 @@ msgstr ""
 msgid "Paste a direct link to a picture."
 msgstr ""
 
-#: wishlist/views/member.py:353 wishlist/views/member.py:378
+#: wishlist/views/member.py:357 wishlist/views/member.py:382
 msgid "Daily sending limit reached, try again tomorrow."
 msgstr ""
 
-#: wishlist/views/member.py:357 wishlist/views/member.py:382
+#: wishlist/views/member.py:361 wishlist/views/member.py:386
 #, python-format
 msgid "Sent to %(recipients)s."
 msgstr ""
 
-#: wishlist/views/member.py:359
+#: wishlist/views/member.py:363
 #, python-format
 msgid "Couldn't send to %(recipients)s."
 msgstr ""
 
-#: wishlist/views/member.py:380
+#: wishlist/views/member.py:384
 msgid "Couldn't send the text message."
 msgstr ""
 
-#: wishlist/views/member.py:392
+#: wishlist/views/member.py:396
 msgid "New share link created. The old link no longer works."
 msgstr ""
 
-#: wishlist/views/shared.py:137
+#: wishlist/views/shared.py:102
 msgid "Sorry, someone just reserved that item."
 msgstr ""
 

@@ -5,6 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <title>{% block title %}{{ _("Wishlist") }}{% endblock %}</title>
   {#- htmx 2 does not swap 4xx/5xx by default; boosted links that hit the welcome (401)
       or not-found (404) page must still show it. -#}
@@ -24,18 +25,15 @@
   <header class="site-header">
     <div class="site-bar">
       {% set brand_icon = THEME_ICONS.get(active_theme, "gift") %}
-      {% if current_user() %}
       <a class="brand" href="/">
-      {% else %}
-      <span class="brand">
-      {% endif %}
         <span class="brand-mark">{{ m.icon(brand_icon) }}</span>
         <span class="brand-label">{{ _("Wishlist") }}</span>
-      {% if current_user() %}</a>{% else %}</span>{% endif %}
+      </a>
       {% block nav %}
-      {% if current_user() and current_user().is_admin %}
+      {% if current_user() %}
       <nav class="site-nav">
-        <a href="{{ url_for('admin.index') }}">{{ _("Admin") }}</a>
+        <a href="{{ url_for('public.directory') }}">{{ _("All wishlists") }}</a>
+        {% if current_user().is_admin %}<a href="{{ url_for('admin.index') }}">{{ _("Admin") }}</a>{% endif %}
       </nav>
       {% endif %}
       {% endblock %}
@@ -51,7 +49,7 @@
   <footer class="site-footer">
     <form method="post" novalidate action="/lang" hx-boost="false" class="lang-switch">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') if request.method == 'GET' else (url_for('shared.view', wl_id=request.view_args['wl_id']) if request.endpoint and request.endpoint.startswith('shared.') and request.view_args and 'wl_id' in request.view_args else '/') }}">
+      <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') if request.method == 'GET' else (url_for(request.blueprint ~ '.view', wl_id=request.view_args['wl_id']) if request.blueprint in ('shared', 'public') and request.view_args and 'wl_id' in request.view_args else '/') }}">
       {% for code, label in language_names.items() %}
       <button type="submit" name="lang" value="{{ code }}" class="secondary outline"
               {% if code == get_locale()|string %}aria-current="true"{% endif %}>{{ label }}</button>

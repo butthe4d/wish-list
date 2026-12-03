@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Wishlists") }}{% endblock %}
+{% block hero %}
+<div class="hero">
+  <h1>{{ _("Wishlists") }}</h1>
+  <p>{{ _("Pick a person to see what they're wishing for.") }}</p>
+</div>
+{% endblock %}
+{% block content %}
+{% for first_name, lists in people %}
+<section>
+  <h2>{{ first_name }}</h2>
+  <ul class="list-cards">
+    {% for w, count in lists %}
+    <li><a class="list-card" data-theme="{{ w.theme }}" href="{{ url_for('public.view', wl_id=w.id) }}">
+      <span class="list-card-name">{{ w.name }}</span>
+      <span class="list-card-meta">{{ ngettext("%(num)d item", "%(num)d items", count) }} · {{ THEMES.get(w.theme, w.theme) }}</span>
+      <span class="list-card-swatches" aria-hidden="true"><span style="background-color: var(--tile-1)"></span><span style="background-color: var(--tile-2)"></span><span style="background-color: var(--tile-3)"></span><span style="background-color: var(--tile-4)"></span></span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>{{ _("No public wishlists yet.") }}</p>
+{% endfor %}
+{% endblock %}

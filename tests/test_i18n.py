@@ -11,7 +11,7 @@ def test_guest_default_language(client):
 
 
 def test_guest_page_is_translated(client):
-    r = client.get("/", headers={"Accept-Language": "pl"})
+    r = client.get("/items/new", headers={"Accept-Language": "pl"})
     assert "Witaj" in r.text
 
 

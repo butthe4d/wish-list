@@ -25,7 +25,7 @@ def test_default_theme_on_member_pages(client, db):
 
 def test_default_theme_on_anonymous_pages(client, db):
     update_settings(db, design="a", default_theme="birthday")
-    for path, status in [("/", 401), ("/nope", 404), ("/u/bad-key", 404)]:
+    for path, status in [("/", 200), ("/items/new", 401), ("/nope", 404), ("/u/bad-key", 404)]:
         r = client.get(path)
         assert r.status_code == status
         assert 'data-theme="birthday"' in r.text
@@ -131,14 +131,15 @@ def test_every_page_renders(app, admin_client, db):
     pages = {
         "/": 200, "/items/new": 200, f"/items/{item.id}/edit": 200, f"/lists/{wl.id}": 200,
         "/admin/": 200, f"/admin/members/{admin.id}": 200, "/admin/members/new": 200,
-        f"/admin/members/{admin.id}/edit": 200, "/nope": 404,
+        f"/admin/members/{admin.id}/edit": 200, "/all": 200, "/nope": 404,
     }
     for path, status in pages.items():
         r = admin_client.get(path)
         assert r.status_code == status, path
         assert "Lista życzeń" in r.text or "Wishlist" in r.text, path
         assert 'name="lang"' in r.text, path
-    assert app.test_client().get("/").status_code == 401
+    assert app.test_client().get("/").status_code == 200  # the public directory
+    assert app.test_client().get("/items/new").status_code == 401
 
 
 def test_header_label_translated(client, db):

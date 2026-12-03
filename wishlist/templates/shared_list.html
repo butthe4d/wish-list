@@ -2,6 +2,7 @@
 {% block title %}{{ wl.name }}{% endblock %}
 {% block hero %}
 <div class="hero">
+  {% if ep == "public" %}<a class="back-link" href="{{ url_for('public.directory') }}">{{ m.icon("back") }} {{ _("All wishlists") }}</a>{% endif %}
   <h1>{{ wl.name }}</h1>
   <p>{{ _("Gifts %(name)s is wishing for. Tap a gift to see more — %(name)s won't see who picked what.", name=owner_first_name) }}</p>
   {% if wl.description %}<p class="hero-note">{{ wl.description }}</p>{% endif %}
@@ -11,7 +12,7 @@
 {% if rows %}
 <ul class="tiles">
   {% for item, state in rows %}
-  <li>{{ m.tile(item, url_for('shared.item', wl_id=wl.id, item_id=item.id), state=state,
+  <li>{{ m.tile(item, url_for(ep ~ '.item', wl_id=wl.id, item_id=item.id), state=state,
                 image_url=url_for('images.item_image', name=item.image) if item.image else None,
                 index=loop.index0, detail=True) }}</li>
   {% endfor %}

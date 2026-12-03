@@ -41,6 +41,8 @@ def create_app(config: Config | None = None, *, mailer=None, sms=None) -> Flask:
         # same-origin: browsers send the Referer only to this app (Flask-WTF's
         # HTTPS CSRF check requires it) and never to shops or other sites.
         response.headers["Referrer-Policy"] = "same-origin"
+        # nothing in this app is for search engines (public lists included)
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
         return response
 
     @app.errorhandler(CSRFError)
@@ -59,7 +61,7 @@ def create_app(config: Config | None = None, *, mailer=None, sms=None) -> Flask:
 
     @app.errorhandler(404)
     def not_found(error):
-        if request.path.startswith(("/u/", "/s/", "/shared/")):
+        if request.path.startswith(("/u/", "/s/", "/shared/", "/p/")):
             return render_template("link_invalid.html"), 404
         return render_template("not_found.html"), 404
 
@@ -78,7 +80,7 @@ def create_app(config: Config | None = None, *, mailer=None, sms=None) -> Flask:
         return "ok"
 
     from . import auth
-    from .views import admin, images, member, shared
+    from .views import admin, images, member, public, shared
     from .i18n import init_i18n
     from .themes import DESIGNS, THEME_ICONS, THEMES, get_settings
 
@@ -98,6 +100,7 @@ def create_app(config: Config | None = None, *, mailer=None, sms=None) -> Flask:
     app.register_blueprint(admin.bp)
     app.register_blueprint(member.bp)
     app.register_blueprint(shared.bp)
+    app.register_blueprint(public.bp)
     app.register_blueprint(images.bp)
 
     return app
