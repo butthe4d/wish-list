@@ -2,7 +2,11 @@
 {% block title %}{{ _("Edit item") if item else _("New item") }}{% endblock %}
 {% block hero %}
 <div class="hero">
+  {% if return_list %}
+  <a class="back-link" href="{{ url_for('member.list_view', wl_id=return_list.id) }}">{{ m.icon("back") }} {{ return_list.name }}</a>
+  {% else %}
   <a class="back-link" href="{{ url_for('member.home') }}">{{ m.icon("back") }} {{ _("My wishlist") }}</a>
+  {% endif %}
   <h1>{{ _("Edit item") if item else _("New item") }}</h1>
 </div>
 {% endblock %}
@@ -11,6 +15,7 @@
 <form method="post" novalidate class="item-form" hx-disabled-elt="find button[value='find']"
       action="{{ url_for('member.item_edit', item_id=item.id) if item else url_for('member.item_new') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if return_list %}<input type="hidden" name="return_list" value="{{ return_list.id }}">{% endif %}
   {#- Enter in a text field submits with the first submit button: make that "Save",
       not "Find pictures". Kept out of sight and out of the tab order. -#}
   <button type="submit" class="default-submit" tabindex="-1" aria-hidden="true">{{ _("Save") }}</button>
@@ -97,7 +102,7 @@
   {% endif %}
   <div class="form-actions">
     <button type="submit">{{ _("Save") }}</button>
-    <a href="{{ url_for('member.home') }}">{{ _("Cancel") }}</a>
+    <a href="{{ url_for('member.list_view', wl_id=return_list.id) if return_list else url_for('member.home') }}">{{ _("Cancel") }}</a>
   </div>
 </form>
 {% if suggestions %}

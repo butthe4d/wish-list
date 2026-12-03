@@ -10,6 +10,7 @@
 {% block content %}
 <section>
   <h2>{{ _("Items") }}</h2>
+  <a href="{{ url_for('member.item_new', list=wl.id) }}" role="button">{{ m.icon("plus") }} {{ _("Add new item") }}</a>
   {% if items %}
   <ul class="tiles">
     {% for item in items %}

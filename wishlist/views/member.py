@@ -8,7 +8,7 @@ from ..auth import current_user, member_required
 from ..db import get_session
 from ..errors import ValidationError
 from ..notify import DeliveryError, get_mailer, get_sms
-from ..models import Item
+from ..models import Item, Wishlist
 from ..themes import get_settings
 from ..urls import MAX_ID
 
@@ -58,6 +58,17 @@ def _suggestions(form) -> dict[str, str]:
     return out
 
 
+def _return_list(user, value):
+    """The member's own list named by a `list`/`return_list` value, or None (missing, malformed, not theirs)."""
+    if not value or not value.isascii() or not value.isdigit():
+        return None
+    wl_id = int(value)
+    if not 0 < wl_id <= MAX_ID:
+        return None
+    wl = get_session().get(Wishlist, wl_id)
+    return wl if wl is not None and wl.owner_id == user.id else None
+
+
 def _render_form(user, item, form, error=None, *, candidates=None, notice=None, picture=None):
     selected = {int(v) for v in form.getlist("wishlist_ids") if v.isdigit()}
     candidates = _candidate_tokens(form) if candidates is None else candidates
@@ -71,7 +82,7 @@ def _render_form(user, item, form, error=None, *, candidates=None, notice=None, 
     return render_template(
         "item_form.html", item=item, form=form, error=error, selected=selected,
         wishlists=user.wishlists, candidates=candidates, notice=notice, picture=picture,
-        suggestions=_suggestions(form),
+        suggestions=_suggestions(form), return_list=_return_list(user, form.get("return_list")),
     )
 
 
@@ -184,6 +195,9 @@ def _save_item(user, item, form):
     except ValidationError as e:
         # The item itself is saved; show its edit form so a re-submit doesn't duplicate it.
         return _render_form(user, item, form, e)
+    back = _return_list(user, form.get("return_list"))
+    if back is not None:
+        return redirect(url_for("member.list_view", wl_id=back.id))
     return redirect(url_for("member.home"))
 
 
@@ -221,7 +235,12 @@ def item_new():
     user = current_user()
     if request.method == "POST":
         return _post_item_form(user, None, request.form)
-    return _render_form(user, None, request.form)
+    form = request.form
+    list_arg = request.args.get("list", "")
+    if list_arg.isascii() and list_arg.isdigit() and 0 < int(list_arg) <= MAX_ID:
+        wl = catalog.get_owned_wishlist(get_session(), user, int(list_arg))  # 404 if not theirs
+        form = MultiDict([("wishlist_ids", str(wl.id)), ("return_list", str(wl.id))])
+    return _render_form(user, None, form)
 
 
 @bp.route("/items/<int:item_id>/edit", methods=["GET", "POST"])

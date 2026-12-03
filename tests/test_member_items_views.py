@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from conftest import login, make_user
 
@@ -145,3 +147,69 @@ def test_out_of_range_item_id_in_url_is_404(client, db):
     assert client.get(f"/items/{big}/edit").status_code == 404
     assert client.post(f"/items/{big}/edit", data={"name": "x"}).status_code == 404
     assert client.post(f"/items/{big}/delete").status_code == 404
+
+
+def _two_lists(db, u):
+    a, b = Wishlist(owner_id=u.id, name="Alpha"), Wishlist(owner_id=u.id, name="Beta")
+    db.add_all([a, b])
+    db.commit()
+    return a, b
+
+
+def test_list_page_has_add_item_button(client, db):
+    u = _login(client, db)
+    a, _b = _two_lists(db, u)
+    assert f'href="/items/new?list={a.id}"' in client.get(f"/lists/{a.id}").text
+
+
+def test_new_item_from_list_preticks_only_that_list(client, db):
+    u = _login(client, db)
+    a, b = _two_lists(db, u)
+    html = client.get(f"/items/new?list={a.id}").text
+    assert re.search(rf'value="{a.id}"\s+checked', html)
+    assert not re.search(rf'value="{b.id}"\s+checked', html)
+    assert f'name="return_list" value="{a.id}"' in html
+    assert f'href="/lists/{a.id}">Cancel' in html
+
+
+def test_save_returns_to_list_and_respects_unticking(client, db):
+    u = _login(client, db)
+    a, b = _two_lists(db, u)
+    r = client.post(
+        "/items/new", data={"name": "Lamp", "wishlist_ids": [b.id], "return_list": a.id}
+    )
+    assert r.status_code == 302 and r.headers["Location"].endswith(f"/lists/{a.id}")
+    item = db.query(Item).one()
+    assert [w.id for w in item.wishlists] == [b.id]
+
+
+def test_return_list_survives_find_pictures(client, db, monkeypatch):
+    from wishlist import pictures
+
+    u = _login(client, db)
+    a, _b = _two_lists(db, u)
+    monkeypatch.setattr(pictures, "inspect_page", lambda url: pictures.PageInfo("T", None, []))
+    r = client.post(
+        "/items/new",
+        data={"action": "find", "link": "https://shop.pl/x", "name": "Lamp", "return_list": a.id},
+    )
+    assert r.status_code == 200
+    assert f'name="return_list" value="{a.id}"' in r.text
+
+
+def test_bad_list_param(client, db):
+    u = _login(client, db)
+    a, _b = _two_lists(db, u)
+    other, _k = make_user(db, "Bob", "b@x.pl")
+    ow = Wishlist(owner_id=other.id, name="Theirs")
+    db.add(ow)
+    db.commit()
+    r = client.get("/items/new?list=abc")
+    assert r.status_code == 200
+    assert 'name="wishlist_ids"' in r.text and not re.search(r'value="\d+"\s+checked', r.text)
+    assert 'name="return_list"' not in r.text
+    assert client.get(f"/items/new?list={ow.id}").status_code == 404
+    for bad in (ow.id, 999999):
+        r = client.post("/items/new", data={"name": "Lamp", "return_list": bad})
+        assert r.status_code == 302 and r.headers["Location"].endswith("/")
+        assert not r.headers["Location"].endswith("/lists/" + str(bad))

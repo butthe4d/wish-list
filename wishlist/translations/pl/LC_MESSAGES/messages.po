@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 03:20-0500\n"
+"POT-Creation-Date: 2026-12-03 03:26-0500\n"
 "PO-Revision-Date: 2026-10-24 18:30-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -279,7 +279,7 @@ msgstr "Coś poszło nie tak"
 msgid "Go to the start page"
 msgstr "Przejdź do strony głównej"
 
-#: wishlist/templates/home.html:2 wishlist/templates/item_form.html:5
+#: wishlist/templates/home.html:2 wishlist/templates/item_form.html:8
 msgid "My wishlist"
 msgstr "Moja lista życzeń"
 
@@ -308,12 +308,12 @@ msgstr "Nie masz jeszcze żadnych list."
 msgid "New list"
 msgstr "Nowa lista"
 
-#: wishlist/templates/home.html:29 wishlist/templates/list_owner.html:103
+#: wishlist/templates/home.html:29 wishlist/templates/list_owner.html:104
 msgid "List name"
 msgstr "Nazwa listy"
 
-#: wishlist/templates/home.html:33 wishlist/templates/item_form.html:82
-#: wishlist/templates/item_form.html:86 wishlist/templates/list_owner.html:107
+#: wishlist/templates/home.html:33 wishlist/templates/item_form.html:87
+#: wishlist/templates/item_form.html:91 wishlist/templates/list_owner.html:108
 msgid "Description"
 msgstr "Opis"
 
@@ -333,90 +333,90 @@ msgstr "Dodaj prezent"
 msgid "You have no items yet."
 msgstr "Nie masz jeszcze żadnych pozycji."
 
-#: wishlist/templates/item_form.html:2 wishlist/templates/item_form.html:6
+#: wishlist/templates/item_form.html:2 wishlist/templates/item_form.html:10
 msgid "Edit item"
 msgstr "Edytuj pozycję"
 
-#: wishlist/templates/item_form.html:2 wishlist/templates/item_form.html:6
+#: wishlist/templates/item_form.html:2 wishlist/templates/item_form.html:10
 msgid "New item"
 msgstr "Nowa pozycja"
 
 #: wishlist/templates/admin/member_form.html:28
-#: wishlist/templates/item_form.html:16 wishlist/templates/item_form.html:99
-#: wishlist/templates/list_owner.html:116
+#: wishlist/templates/item_form.html:21 wishlist/templates/item_form.html:104
+#: wishlist/templates/list_owner.html:117
 msgid "Save"
 msgstr "Zapisz"
 
-#: wishlist/templates/item_form.html:19
+#: wishlist/templates/item_form.html:24
 msgid "Shop link"
 msgstr "Link do sklepu"
 
-#: wishlist/templates/item_form.html:23
+#: wishlist/templates/item_form.html:28
 msgid "Find pictures"
 msgstr "Szukaj zdjęć"
 
-#: wishlist/templates/item_form.html:27
+#: wishlist/templates/item_form.html:32
 msgid "Picture"
 msgstr "Zdjęcie"
 
-#: wishlist/templates/item_form.html:35
+#: wishlist/templates/item_form.html:40
 msgid "Current picture"
 msgstr "Obecne zdjęcie"
 
-#: wishlist/templates/item_form.html:38
+#: wishlist/templates/item_form.html:43
 msgid "Change"
 msgstr "Zmień"
 
-#: wishlist/templates/item_form.html:45
+#: wishlist/templates/item_form.html:50
 #, python-format
 msgid "Picture %(num)d"
 msgstr "Zdjęcie %(num)d"
 
-#: wishlist/templates/item_form.html:54
+#: wishlist/templates/item_form.html:59
 msgid "Or paste a direct image link"
 msgstr "Albo wklej bezpośredni link do zdjęcia"
 
-#: wishlist/templates/item_form.html:57
+#: wishlist/templates/item_form.html:62
 msgid "Direct image link"
 msgstr "Bezpośredni link do zdjęcia"
 
-#: wishlist/templates/item_form.html:61
+#: wishlist/templates/item_form.html:66
 msgid "No picture"
 msgstr "Bez zdjęcia"
 
-#: wishlist/templates/item_form.html:71
+#: wishlist/templates/item_form.html:76
 #, python-format
 msgid "From the shop: «%(value)s»"
 msgstr "Ze sklepu: «%(value)s»"
 
-#: wishlist/templates/item_form.html:73 wishlist/templates/item_form.html:110
+#: wishlist/templates/item_form.html:78 wishlist/templates/item_form.html:115
 msgid "Replace"
 msgstr "Zamień"
 
 #: wishlist/templates/admin/index.html:13
 #: wishlist/templates/admin/member_form.html:8
-#: wishlist/templates/item_form.html:77 wishlist/templates/item_form.html:81
+#: wishlist/templates/item_form.html:82 wishlist/templates/item_form.html:86
 msgid "Name"
 msgstr "Nazwa"
 
-#: wishlist/templates/item_form.html:89
+#: wishlist/templates/item_form.html:94
 msgid "Lists"
 msgstr "Listy"
 
 #: wishlist/templates/admin/member_form.html:29
-#: wishlist/templates/item_form.html:100
+#: wishlist/templates/item_form.html:105
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: wishlist/templates/item_form.html:107
+#: wishlist/templates/item_form.html:112
 msgid "Use the shop's text?"
 msgstr "Użyć tekstu ze sklepu?"
 
-#: wishlist/templates/item_form.html:111
+#: wishlist/templates/item_form.html:116
 msgid "Keep mine"
 msgstr "Zostaw moje"
 
-#: wishlist/templates/admin/index.html:39 wishlist/templates/item_form.html:121
+#: wishlist/templates/admin/index.html:39 wishlist/templates/item_form.html:126
 msgid "Delete"
 msgstr "Usuń"
 
@@ -432,94 +432,98 @@ msgstr "Ten link jest już nieważny. Poproś administratora o nowy."
 msgid "Items"
 msgstr "Pozycje"
 
-#: wishlist/templates/list_owner.html:22
+#: wishlist/templates/list_owner.html:13
+msgid "Add new item"
+msgstr "Dodaj nowy prezent"
+
+#: wishlist/templates/list_owner.html:23
 msgid "Remove from list"
 msgstr "Usuń z listy"
 
 #: wishlist/templates/admin/member_lists.html:55
-#: wishlist/templates/list_owner.html:28 wishlist/templates/shared_list.html:21
+#: wishlist/templates/list_owner.html:29 wishlist/templates/shared_list.html:21
 msgid "This list has no items yet."
 msgstr "Ta lista nie ma jeszcze żadnych pozycji."
 
-#: wishlist/templates/list_owner.html:34
+#: wishlist/templates/list_owner.html:35
 msgid "Add items"
 msgstr "Dodaj pozycje"
 
-#: wishlist/templates/list_owner.html:42
+#: wishlist/templates/list_owner.html:43
 msgid "Add selected"
 msgstr "Dodaj zaznaczone"
 
-#: wishlist/templates/list_owner.html:48
+#: wishlist/templates/list_owner.html:49
 msgid "Share"
 msgstr "Udostępnij"
 
-#: wishlist/templates/list_owner.html:49
+#: wishlist/templates/list_owner.html:50
 msgid "Share link"
 msgstr "Link do udostępniania"
 
 #: wishlist/templates/admin/link_once.html:17
-#: wishlist/templates/list_owner.html:53 wishlist/templates/list_owner.html:59
+#: wishlist/templates/list_owner.html:54 wishlist/templates/list_owner.html:60
 msgid "Copied!"
 msgstr "Skopiowano!"
 
 #: wishlist/templates/admin/link_once.html:17
-#: wishlist/templates/list_owner.html:53 wishlist/templates/list_owner.html:59
+#: wishlist/templates/list_owner.html:54 wishlist/templates/list_owner.html:60
 msgid "Copy link"
 msgstr "Kopiuj link"
 
-#: wishlist/templates/list_owner.html:55
+#: wishlist/templates/list_owner.html:56
 msgid "Public link"
 msgstr "Link publiczny"
 
-#: wishlist/templates/list_owner.html:64
+#: wishlist/templates/list_owner.html:65
 msgid "Send by email"
 msgstr "Wyślij e-mailem"
 
-#: wishlist/templates/list_owner.html:65
+#: wishlist/templates/list_owner.html:66
 msgid "Email addresses, separated by commas"
 msgstr "Adresy e-mail, oddzielone przecinkami"
 
-#: wishlist/templates/list_owner.html:67
+#: wishlist/templates/list_owner.html:68
 msgid "Send email"
 msgstr "Wyślij e-mail"
 
-#: wishlist/templates/list_owner.html:73
+#: wishlist/templates/list_owner.html:74
 msgid "Send by text message"
 msgstr "Wyślij SMS-em"
 
-#: wishlist/templates/list_owner.html:76
+#: wishlist/templates/list_owner.html:77
 msgid "Send text message"
 msgstr "Wyślij SMS"
 
-#: wishlist/templates/list_owner.html:81
+#: wishlist/templates/list_owner.html:82
 msgid "Create new share link (old one stops working)"
 msgstr "Utwórz nowy link do udostępniania (stary przestanie działać)"
 
-#: wishlist/templates/list_owner.html:84
+#: wishlist/templates/list_owner.html:85
 msgid "Shared so far"
 msgstr "Dotychczas udostępniono"
 
-#: wishlist/templates/list_owner.html:87
+#: wishlist/templates/list_owner.html:88
 msgid "Channel"
 msgstr "Kanał"
 
-#: wishlist/templates/list_owner.html:87
+#: wishlist/templates/list_owner.html:88
 msgid "Recipient"
 msgstr "Odbiorca"
 
-#: wishlist/templates/list_owner.html:87
+#: wishlist/templates/list_owner.html:88
 msgid "Sent"
 msgstr "Wysłano"
 
-#: wishlist/templates/list_owner.html:99
+#: wishlist/templates/list_owner.html:100
 msgid "Edit list"
 msgstr "Edytuj listę"
 
-#: wishlist/templates/list_owner.html:114
+#: wishlist/templates/list_owner.html:115
 msgid "People you share the list with see it in this theme."
 msgstr "Tak zobaczą listę osoby, którym ją udostępnisz."
 
-#: wishlist/templates/list_owner.html:120
+#: wishlist/templates/list_owner.html:121
 msgid "Delete list"
 msgstr "Usuń listę"
 
@@ -746,41 +750,41 @@ msgstr "Zaznacz pole potwierdzenia, aby usunąć członka."
 msgid "Member deleted."
 msgstr "Członek został usunięty."
 
-#: wishlist/views/member.py:86
+#: wishlist/views/member.py:97
 msgid "Paste a shop link first."
 msgstr "Najpierw wklej link do sklepu."
 
-#: wishlist/views/member.py:89 wishlist/views/member.py:172
+#: wishlist/views/member.py:100 wishlist/views/member.py:183
 msgid "Too many picture searches, try again later."
 msgstr "Za dużo wyszukiwań zdjęć, spróbuj później."
 
-#: wishlist/views/member.py:101
+#: wishlist/views/member.py:112
 msgid "Couldn't find pictures on that page."
 msgstr "Nie udało się znaleźć zdjęć na tej stronie."
 
-#: wishlist/views/member.py:152
+#: wishlist/views/member.py:163
 msgid "Paste a direct link to a picture."
 msgstr "Wklej bezpośredni link do zdjęcia."
 
-#: wishlist/views/member.py:364 wishlist/views/member.py:389
+#: wishlist/views/member.py:383 wishlist/views/member.py:408
 msgid "Daily sending limit reached, try again tomorrow."
 msgstr "Osiągnięto dzienny limit wysyłania, spróbuj jutro."
 
-#: wishlist/views/member.py:368 wishlist/views/member.py:393
+#: wishlist/views/member.py:387 wishlist/views/member.py:412
 #, python-format
 msgid "Sent to %(recipients)s."
 msgstr "Wysłano do: %(recipients)s."
 
-#: wishlist/views/member.py:370
+#: wishlist/views/member.py:389
 #, python-format
 msgid "Couldn't send to %(recipients)s."
 msgstr "Nie udało się wysłać do: %(recipients)s."
 
-#: wishlist/views/member.py:391
+#: wishlist/views/member.py:410
 msgid "Couldn't send the text message."
 msgstr "Nie udało się wysłać SMS-a."
 
-#: wishlist/views/member.py:403
+#: wishlist/views/member.py:422
 msgid "New share link created. The old link no longer works."
 msgstr "Utworzono nowy link do udostępniania. Stary link już nie działa."
 
