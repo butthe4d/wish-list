@@ -73,6 +73,7 @@ def test_rotate_key_invalidates_old_link(admin_client, client, db, mailer):
     r = admin_client.post(f"/admin/members/{u.id}/rotate-key")
     assert r.status_code == 200 and mailer.sent[-1][0] == "ola@x.pl"
     assert client.get("/items/new").status_code == 401
+    assert "My lists" not in client.get("/").text  # / falls back to the directory
     assert client.get(f"/u/{old}").status_code == 404
     new = _link(r.text).rsplit("/u/", 1)[1]
     assert client.get(f"/u/{new}").status_code == 302

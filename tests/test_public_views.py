@@ -41,6 +41,7 @@ def test_anonymous_root_shows_directory(app, db, user, item_in_list):
     assert "Secret plans" not in html
     assert "Kowalska" not in html and "ania@example.com" not in html
     assert f'href="/p/{wl.id}"' in html
+    assert "Open your personal link to manage your own lists." in html
 
 
 def test_all_page_for_members_and_nav_link(app, db, other_user, item_in_list):
@@ -54,6 +55,7 @@ def test_all_page_for_members_and_nav_link(app, db, other_user, item_in_list):
     assert 'href="/all"' in home.text
     r = c.get("/all")
     assert r.status_code == 200 and "Birthday" in r.text and f'href="/p/{wl.id}"' in r.text
+    assert "personal link" not in r.text
     assert app.test_client().get("/all").status_code == 200
 
 

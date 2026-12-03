@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 03:13-0500\n"
+"POT-Creation-Date: 2026-12-03 03:17-0500\n"
 "PO-Revision-Date: 2026-10-24 18:30-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -222,14 +222,18 @@ msgstr ""
 msgid "Pick a person to see what they're wishing for."
 msgstr ""
 
-#: wishlist/templates/directory.html:17 wishlist/templates/home.html:16
+#: wishlist/templates/directory.html:7
+msgid "Family member? Open your personal link to manage your own lists."
+msgstr ""
+
+#: wishlist/templates/directory.html:18 wishlist/templates/home.html:16
 #, python-format
 msgid "%(num)d item"
 msgid_plural "%(num)d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: wishlist/templates/directory.html:24
+#: wishlist/templates/directory.html:25
 msgid "No public wishlists yet."
 msgstr ""
 

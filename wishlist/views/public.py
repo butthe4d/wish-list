@@ -21,7 +21,7 @@ def _public_list(wl_id: int) -> Wishlist:
     return wl
 
 
-def render_directory():
+def render_directory() -> str:
     people = [
         (owner.name.split()[0], [(wl, catalog.live_item_count(wl)) for wl in lists])
         for owner, lists in catalog.public_directory(get_session())

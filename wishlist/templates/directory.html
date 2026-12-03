@@ -4,6 +4,7 @@
 <div class="hero">
   <h1>{{ _("Wishlists") }}</h1>
   <p>{{ _("Pick a person to see what they're wishing for.") }}</p>
+  {% if not current_user() %}<p class="hero-note">{{ _("Family member? Open your personal link to manage your own lists.") }}</p>{% endif %}
 </div>
 {% endblock %}
 {% block content %}

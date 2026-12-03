@@ -26,6 +26,7 @@ def test_rotated_key_kills_session(client, db):
     u.key_hash = hash_key(new_key())
     db.commit()
     assert client.get("/items/new").status_code == 401
+    assert "My lists" not in client.get("/").text  # / falls back to the directory
     assert client.get(f"/u/{key}").status_code == 404
 
 
@@ -57,3 +58,4 @@ def test_deleted_user_id_is_not_reused(client, db):
     new, _ = make_user(db, "Basia", "b@x.pl")
     assert new.id != old_id
     assert client.get("/items/new").status_code == 401
+    assert "My lists" not in client.get("/").text  # / falls back to the directory
