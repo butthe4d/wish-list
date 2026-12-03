@@ -262,7 +262,7 @@ a.brand:hover { color: var(--ink); }
   text-transform: uppercase;
 }
 
-.site-nav { display: flex; gap: 0.25rem; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; min-width: 0; gap: 0 0.25rem; }
 .site-nav a {
   display: inline-flex;
   align-items: center;
@@ -275,6 +275,7 @@ a.brand:hover { color: var(--ink); }
   letter-spacing: var(--label-track);
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
 }
 .site-nav a:hover { color: var(--accent-text); }
 
@@ -987,4 +988,12 @@ input.picture-url { margin: 0.25rem 0 0.5rem; }
 
 @media (max-width: 380px) {
   .brand-label { letter-spacing: 0.22em; }
+}
+/* With nav links (members) the bar is too narrow on phones for the word mark too:
+   keep it for screen readers only, the gift mark still links home. */
+@media (max-width: 520px) {
+  .site-bar:has(.site-nav) .brand-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
 }

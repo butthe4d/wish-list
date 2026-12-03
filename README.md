@@ -4,9 +4,9 @@ A small, self-hosted wishlist app for a family or a circle of friends. Everyone 
 
 It runs as one small Docker container with an SQLite database, works well on phones, and speaks English and Polish.
 
-| Guest view of a shared list | Tap a gift to reserve it | Adding a gift from a shop link | A member's home page |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/guest-grid.png" width="190" alt="Shared Christmas list as a grid of gift pictures, one reserved by the viewer and one reserved by someone else"> | <img src="docs/screenshots/guest-detail.png" width="190" alt="Gift details with a name field and an I'll get it button"> | <img src="docs/screenshots/item-form.png" width="190" alt="New item form with three pictures found on the shop page and a popup offering the shop's product name"> | <img src="docs/screenshots/member-home.png" width="190" alt="Member home page with lists and gift tiles"> |
+| The main page | A public list | Tap a gift to reserve it | Adding a gift from a shop link | A member's home page |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/main-page.png" width="160" alt="Main page listing people by first name with their public wishlists"> | <img src="docs/screenshots/guest-grid.png" width="160" alt="Public Christmas list as a grid of gift pictures, one reserved by the viewer and one reserved by someone else"> | <img src="docs/screenshots/guest-detail.png" width="160" alt="Gift details with a name field and an I'll get it button"> | <img src="docs/screenshots/item-form.png" width="160" alt="New item form with three pictures found on the shop page and a popup offering the shop's product name"> | <img src="docs/screenshots/member-home.png" width="160" alt="Member home page with public and private lists and gift tiles"> |
 
 **Contents:** [Features](#features) · [Try it in 5 minutes](#try-it-in-5-minutes) · [How it works](#how-it-works) · [Install for real](#install-for-real) · [Proxmox](#proxmox-community-script-style) · [Configuration](#configuration) · [Pictures](#pictures-and-fetch-protections) · [Exposing the app](#exposing-the-app) · [Privacy](#privacy-notes) · [Backup](#backup) · [Development](#development)
 
