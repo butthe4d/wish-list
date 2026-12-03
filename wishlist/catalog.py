@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from flask import abort
 from flask_babel import gettext as _
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from .config import get_base_url
 from .errors import ValidationError
@@ -204,25 +204,49 @@ def _clean_wishlist_fields(name: str, description: str | None):
 
 
 def create_wishlist(
-    s: Session, owner: User, *, name: str, description: str | None, theme: str | None = None
+    s: Session, owner: User, *, name: str, description: str | None, theme: str | None = None,
+    is_public: bool = False,
 ) -> Wishlist:
     name, description = _clean_wishlist_fields(name, description)
     theme = validate_theme(theme) if theme is not None else get_settings(s).default_theme
-    wl = Wishlist(owner_id=owner.id, name=name, description=description, theme=theme)
+    wl = Wishlist(
+        owner_id=owner.id, name=name, description=description, theme=theme, is_public=is_public
+    )
     s.add(wl)
     s.commit()
     return wl
 
 
 def update_wishlist(
-    s: Session, wl: Wishlist, *, name: str, description: str | None, theme: str
+    s: Session, wl: Wishlist, *, name: str, description: str | None, theme: str,
+    is_public: bool | None = None,
 ) -> Wishlist:
     name, description = _clean_wishlist_fields(name, description)
     theme = validate_theme(theme)
     wl.name, wl.description, wl.theme = name, description, theme
+    if is_public is not None:
+        wl.is_public = is_public
     wl.updated_at = utcnow()
     s.commit()
     return wl
+
+
+def live_item_count(wl: Wishlist) -> int:
+    return sum(1 for item in wl.items if item.deleted_at is None)
+
+
+def public_directory(s: Session) -> list[tuple[User, list[Wishlist]]]:
+    """Owners with at least one public list, by name; each owner's public lists by name."""
+    rows = s.scalars(
+        select(Wishlist).where(Wishlist.is_public.is_(True)).options(joinedload(Wishlist.owner))
+    ).all()
+    groups: dict[int, tuple[User, list[Wishlist]]] = {}
+    for wl in rows:
+        groups.setdefault(wl.owner_id, (wl.owner, []))[1].append(wl)
+    result = sorted(groups.values(), key=lambda g: g[0].name.casefold())
+    for _owner, lists in result:
+        lists.sort(key=lambda w: w.name.casefold())
+    return result
 
 
 def delete_wishlist(s: Session, wl: Wishlist) -> None:

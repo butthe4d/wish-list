@@ -9,6 +9,7 @@ from flask_babel import gettext as _
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from .config import get_base_url
 from .errors import ValidationError
 from .keys import parse_share_key, share_key, share_link, verify_share_key
 from .messages import share_email, share_sms
@@ -17,6 +18,10 @@ from .notify import DeliveryError, Mailer, SmsSender
 from .urls import MAX_ID
 
 log = logging.getLogger(__name__)
+
+
+def public_link(wl: Wishlist) -> str:
+    return f"{get_base_url()}/p/{wl.id}"
 
 
 def open_share(s: Session, secret: str, key: str) -> Wishlist | None:
